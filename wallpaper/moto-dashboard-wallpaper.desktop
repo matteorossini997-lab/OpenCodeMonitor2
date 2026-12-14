@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=OpenCodeMonitor Wallpaper
+Comment=Dynamic CodeNomad/OpenCode dashboard wallpaper for Phosh
+Exec="/YOUR_HOME_DIRECTORY/.local/bin/moto-dashboard-wallpaper"
+TryExec=/YOUR_HOME_DIRECTORY/.local/bin/moto-dashboard-wallpaper
+Terminal=false
+StartupNotify=false
+X-GNOME-Autostart-enabled=true

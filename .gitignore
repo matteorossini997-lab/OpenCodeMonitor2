@@ -1,0 +1,22 @@
+node_modules/
+*.log
+*.zip
+.DS_Store
+
+# Local configuration and private deployment material
+.env
+.env.*
+!.env.example
+config.local.*
+*.env
+!*.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Generated files
+__pycache__/
+wallpaper/build/

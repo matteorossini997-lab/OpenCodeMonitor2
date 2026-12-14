@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=OpenCodeMonitor Kiosk
+Comment=Landscape OLED dashboard for CodeNomad/OpenCode
+Exec="/YOUR_CHECKOUT_DIRECTORY/autostart/launch-kiosk.sh"
+Terminal=false
+X-GNOME-Autostart-enabled=true

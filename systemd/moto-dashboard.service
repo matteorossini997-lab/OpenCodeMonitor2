@@ -1,0 +1,18 @@
+[Unit]
+Description=OpenCodeMonitor dashboard
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Generic example; override User, Group and WorkingDirectory for your installation.
+User=YOUR_LINUX_USER
+Group=YOUR_LINUX_GROUP
+WorkingDirectory=/YOUR_CHECKOUT_DIRECTORY
+# The launcher reads the checkout's .env, just like npm start.
+ExecStart=/bin/sh scripts/start-dashboard.sh
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

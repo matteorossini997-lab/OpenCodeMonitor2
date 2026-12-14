@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="color-scheme" content="dark" />
+  <title>OpenCodeMonitor · Linux HUD</title>
+  <script>
+    (() => {
+      const base = location.pathname.endsWith("/")
+        ? location.pathname
+        : location.pathname + "/";
+      window.__MOTO_BASE_PATH__ = base;
+
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = base + "style.css";
+      document.head.appendChild(link);
+    })();
+  </script>
+</head>
+<body>
+<div id="pixelShift" class="hud-shell">
+
+  <section class="terminal-panel sessions-panel">
+    <header class="panel-title">
+      <span class="square"></span>
+      <span>SESSIONI / SUBAGENTI</span>
+      <span class="panel-counter" id="sessionCounter">[ 0 ]</span>
+    </header>
+
+    <div class="session-head">
+      <span>AGENTE</span>
+      <span>STATO</span>
+      <span>ATTIVITÀ</span>
+    </div>
+
+    <div id="sessionGroups" class="session-groups"></div>
+  </section>
+
+  <section class="center-stack">
+    <section class="terminal-panel identity-panel">
+      <header class="panel-title">
+        <span class="square"></span>
+        <span>CODENOMAD</span>
+        <span class="panel-counter" id="cnVersion">v--</span>
+      </header>
+
+      <div class="identity-body">
+        <div class="wordmark">
+          <div class="mountain-mark" aria-hidden="true">
+            <span class="m1"></span><span class="m2"></span><span class="m3"></span>
+          </div>
+          <div class="wordmark-text">CODENOMAD</div>
+        </div>
+
+        <div class="connection-box">
+          <div class="server-line">SERVER: <strong id="serverAddress">—</strong></div>
+          <div class="status-frame">
+            <div>CodeNomad: <span class="conn-dot" id="cnDot"></span> <b id="cnStatus">CONNECTING</b></div>
+            <div>OpenCode: <span class="conn-dot cyan" id="ocDot"></span> <b id="ocStatus">CONNECTING</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="terminal-panel animation-panel">
+      <header class="panel-title compact-title">
+        <span class="square"></span>
+        <span>LIVE BUS</span>
+        <span class="panel-counter" id="liveCount">[-]</span>
+      </header>
+      <div class="signal-stage" id="signalStage">
+        <div class="scanline"></div>
+        <div class="signal-grid"></div>
+        <div class="signal-trace trace-a"></div>
+        <div class="signal-trace trace-b"></div>
+        <div class="center-pulse"></div>
+        <div class="live-caption" id="liveCaption">AWAITING AGENT ACTIVITY</div>
+      </div>
+    </section>
+
+    <section class="terminal-panel resources-panel">
+      <header class="panel-title">
+        <span class="square"></span>
+        <span>RISORSE DI SISTEMA</span>
+        <span class="panel-counter">[-]</span>
+      </header>
+      <div id="resourceRows" class="resource-rows"></div>
+    </section>
+  </section>
+
+  <section class="terminal-panel usage-panel">
+    <header class="panel-title">
+      <span class="square"></span>
+      <span>USAGE PROVIDER</span>
+      <span class="panel-counter">[-]</span>
+    </header>
+
+    <section class="usage-section">
+      <div class="subhead">
+        <span class="triangle">▶</span>
+        <span>UTILIZZO TOKEN E CONTESTO</span>
+        <span class="legend"><i class="green"></i>TOKENS <i class="cyan"></i>CONTEXT</span>
+      </div>
+      <div id="providerUsageRows" class="provider-usage-rows"></div>
+    </section>
+
+    <section class="usage-section quota-section">
+      <div class="subhead">
+        <span class="triangle">▶</span>
+        <span>RESIDUO ABBONAMENTI PROVIDER</span>
+        <span class="legend"><i class="green"></i>5H <i class="cyan"></i>WEEKLY <i class="yellow"></i>MONTHLY</span>
+      </div>
+      <div id="quotaRows" class="quota-rows"></div>
+    </section>
+  </section>
+
+  <div class="error-toast hidden" id="errorToast"></div>
+</div>
+<script type="module">
+  const base = window.__MOTO_BASE_PATH__ ||
+    (location.pathname.endsWith("/") ? location.pathname : location.pathname + "/");
+  await import(base + "app.js");
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "opencode-monitor",
+  "version": "0.9.0-dev.3",
+  "private": true,
+  "type": "module",
+  "description": "Reusable REST/JSON and SSE monitoring foundation for OpenCode 2 on Linux, with a reference web dashboard and optional mobile integration",
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node --check server.mjs && node --check lib/config.mjs && node --check scripts/config.mjs && node --check lib/opencode.mjs && node --check lib/sessions.mjs && node --check lib/session-events.mjs && node --check lib/state.mjs && node --check lib/events.mjs && node --check lib/providers.mjs && node --check public/app.js && node --test",
+    "test": "node --test",
+    "url": "node scripts/config.mjs url"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
